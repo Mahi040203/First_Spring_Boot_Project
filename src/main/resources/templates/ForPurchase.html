@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+	<center>
+			
+			<form action="PaymentMode">
+					<h1>Purchase Products</h1> 
+					<input th:value="${productById.productid}" name="productid" readonly="readonly" hidden="true">
+				<input th:value="${productById.productname}" name="productname" readonly="readonly"> <br>
+				<input th:value="${productById.brand}"  name="brand" readonly="readonly"><br>
+				<input th:value="${productById.price}"   id="price"  readonly="readonly"><br>
+				<input th:value="${productById.discount}"  name="discount" id="discount"  readonly="readonly"><br>
+				<input th:value="${productById.category}"  name="category" readonly="readonly"><br>
+				<input placeholder="Enter Quantity"  id="quantity" oninput="va()" name="quantity"><br>
+				<input placeholder="Total price" id="todisplay"  name="price" readonly="readonly">
+				<input type="submit" value="Confirm Your Order">
+			</form>	
+	</center>
+	
+<script type="text/javascript">
+function va()
+{
+	var quantity=parseInt(document.getElementById("quantity").value)
+	var price=parseFloat(document.getElementById("price").value)
+	var discount=parseFloat(document.getElementById("discount").value)
+	
+	var originalprice=price-(discount/100*price)
+	var total=originalprice*quantity
+	document.getElementById("todisplay").value=total.toFixed(2)
+}
+
+
+</script>	
+	
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<center>
+	<form action="paymentinfo">
+		<h1>Payment Options</h1>
+		<input th:value="${productprice.productid}" hidden="true" name="productid">
+		<input th:value="${productprice.price}" readonly="readonly" name="totalprice" id="totalprice"> <br>
+		
+		<input type="radio"  name="paymenttype" value="Upi">UPI<br>
+		<input type="radio"  name="paymenttype" value="Emi">EMI<br>
+		<input type="radio"  name="paymenttype" value="Cash/Pay On Delivery">Cash/Pay on Delivery<br>
+		
+		<input placeholder="Enter Amount" name="amount" id="userenteredamount" oninput="payment()" >
+		<button type="submit" id="payButton" disabled >Pay Now</button>
+	</form>
+	
+</center>
+
+	<script type="text/javascript">
+		function payment(){
+			var totalprice=document.getElementById("totalprice").value
+			var price=document.getElementById("userenteredamount").value
+			if(totalprice === price)
+				{
+					payButton.disabled=false;
+				}
+			
+			else{
+				payButton.disabled=true;
+			}
+			
+		}
+	</script>
+
+</body>
+</html>

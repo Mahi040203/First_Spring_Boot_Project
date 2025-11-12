@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+  <center>
+  	<h1>Cart Details</h1>
+  		<table border="1">
+  			<tr>
+  				<th>Product Id</th>
+				<th>Product Name</th>
+				<th>Product Brand</th>
+				<th>Product Price</th>
+				<th>Quantity</th>
+				<th>Discount</th>
+				<th>Category</th>
+				<th colspan="2">Action</th>
+  			</tr>
+  			<tr th:each="product:${allproducts}">
+  				<td th:text="${product.productid}"></td>
+				<td th:text="${product.productname}"></td>
+				<td th:text="${product.brand}"></td>
+				<td th:text="${product.price}"></td>
+				<td th:text="${product.quantity}"></td>
+				<td th:text="${product.discount}"></td>
+				<td th:text="${product.category}"></td>
+				
+				<td>
+					<form action="">
+							<input type="submit" value="Remove">
+					</form>
+				</td>
+		
+				<td>
+					<form action="addItems">
+						<input th:text="${product.productid}">
+						<input th:text="${custumername.customeremailid}">
+						<input type="submit" value="Add To Cart" name="Buy">
+					</form>
+				</td>
+  			</tr>
+  		</table>
+  </center>
+
+</body>
+</html>

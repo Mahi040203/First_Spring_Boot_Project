@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<center>
+		<form action="updatedetails">
+	<input th:value="${get.customername}"  name="customername"><br>
+	<input th:value="${get.customeremailid}" name="customeremailid" hidden="true"><br>
+	<input th:value="${get.mobilenumber}" name="mobilenumber"><br>
+	<input th:value="${get.gender}" name="gender"><br>
+	<input th:value="${get.password}" name="password"><br>
+	<input th:value="${get.address}" name="address"><br>
+	<input type="submit">
+	</form>
+</center>
+
+</body>
+</html>
